@@ -1,0 +1,92 @@
+/* ===== Estilos base ===== */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+
+  /* Lo que haciamos con display flex para el footer abajo, pero con grid */
+  display: grid;
+  grid-template-areas:
+    "header"
+    "main"
+    "footer";
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+/* Areas nombradas para que el template areas funcione */
+header {
+  grid-area: header;
+}
+main {
+  grid-area: main;
+}
+footer {
+  grid-area: footer;
+}
+
+header,
+footer {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+header h1 {
+  margin: 0;
+}
+
+/* Menu de navegacion horizontal */
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Cajas en fila con flex */
+.contenido {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  padding: 20px;
+}
+
+.contenido article {
+  background: #4caf50;
+  color: white;
+  padding: 30px;
+  flex: 1; /* que se estiren */
+  text-align: center;
+  font-size: 1.2rem;
+  border-radius: 8px;
+}
+
+/* Forma tradicional */
+/* @media only screen and (max-width: 768px) { ... } */
+
+/* Forma moderna simplificada */
+/* ===== 📱 Media query: pantallas chicas ===== */
+@media (max-width: 768px) {
+  /* Menú vertical */
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Cajas apiladas en columna */
+  .contenido {
+    flex-direction: column;
+  }
+  .contenido article {
+    background: red;
+  }
+}
